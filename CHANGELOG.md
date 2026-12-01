@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-01
+
+### Changed
+
+- Raise the Pydantic minimum to `2.14.4`. Pin DuckDB to `2.0.1` for the core install and raise its minimum to `2.0.1` in the DuckDB and all extras.
+- Refresh the Python lockfile, including Typer `0.29.3` and Ruff `0.17.6`.
+
 ## [1.3.1] - 2026-11-20
 
 

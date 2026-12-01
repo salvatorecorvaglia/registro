@@ -20,7 +20,7 @@ from packaging.version import InvalidVersion, Version
 
 PACKAGE = "registro-db"
 COMMAND = "registro"
-FALLBACK_VERSION = "1.3.1"
+FALLBACK_VERSION = "1.3.2"
 MAX_RESPONSE = 2 * 1024 * 1024
 
 
