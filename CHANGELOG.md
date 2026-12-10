@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Refresh the Python lockfile, including idna `3.21`, platformdirs `4.14.10`, and RapidFuzz `3.14.7`.
+
 ## [1.3.2] - 2026-12-01
 
 ### Changed
