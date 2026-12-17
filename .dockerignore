@@ -1,0 +1,100 @@
+# Keeps local secrets, caches, and development files out of the build context
+# used by `docker build -f docker/Dockerfile .`.
+
+.git/
+.github/
+
+# Python bytecode, packaging & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+.venv/
+venv/
+env/
+.uv/
+.uv-cache/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.nox/
+.tox/
+.ipynb_checkpoints/
+
+# Tests & dev tooling (not used by the image build)
+tests/
+scripts/
+packaging/
+resources/
+state/
+
+# Coverage output
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Local config, secrets & data
+.env
+.env.*
+!.env.example
+!.env.template
+config.toml
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+*.log
+.registro/
+scratch/
+
+# IDE / Editor files
+.idea/
+.vscode/
+.zed/
+*.swp
+*.swo
+*~
+*.bak
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.Spotlight-V100
+Trashes
+
+# Docs (unused by the build except README.md)
+*.md
+!README.md
+
+# AI tools & agents
+.openai/
+.chatgpt/
+.anthropic/
+.claude/
+.codex/
+.gemini/
+.copilot/
+.cursor/
+.windsurf/
+.cline/
+.agents/
+.cagent/
+gpt-config.json
+openai.config.json
+claude.config.json
+claude-settings.json
+CLAUDE.md

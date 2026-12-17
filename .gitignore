@@ -74,6 +74,10 @@ registro.log
 .registro/
 scratch/
 
+# Local runtime & deployment state
+/state/
+.update-state/
+
 # IDEs and Editors
 .vscode/
 .idea/
@@ -112,6 +116,8 @@ claude-settings.json
 .antigravitycli/
 .copilot/
 .codex/
+.agents/
+.opencode/
 .cagent/
 .cursor/
 .windsurf/
