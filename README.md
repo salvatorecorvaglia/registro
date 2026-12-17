@@ -2,6 +2,21 @@
   <img src="resources/registro.svg" alt="Registro logo" width="96" height="96">
 </p>
 
+<p align="center">
+  <a href="https://github.com/salvatorecorvaglia/registro/releases/latest"><img src="https://img.shields.io/github/v/release/salvatorecorvaglia/registro?label=release&style=flat-square&labelColor=14161b&color=397dbf" alt="Release"></a>
+  <a href="https://pypi.org/project/registro-db/"><img src="https://img.shields.io/pypi/dm/registro-db?label=downloads&style=flat-square&labelColor=14161b&color=449160" alt="Downloads"></a>
+  <a href="https://github.com/salvatorecorvaglia/registro"><img src="https://img.shields.io/github/stars/salvatorecorvaglia/registro?label=stars&logo=github&logoColor=white&style=flat-square&labelColor=14161b&color=af7928" alt="Stars"></a>
+  <a href="https://github.com/salvatorecorvaglia/registro/commits/main"><img src="https://img.shields.io/github/last-commit/salvatorecorvaglia/registro?label=last%20commit&style=flat-square&labelColor=14161b&color=c3437b" alt="Last commit"></a>
+  <a href="https://github.com/salvatorecorvaglia/registro/blob/main/LICENSE"><img src="https://img.shields.io/github/license/salvatorecorvaglia/registro?label=license&style=flat-square&labelColor=14161b&color=6850d8" alt="License"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.13%2B-397dbf?style=flat-square&labelColor=14161b&logo=python&logoColor=white" alt="Python 3.13+">
+  <img src="https://img.shields.io/badge/Interface-Terminal%20TUI-c3437b?style=flat-square&labelColor=14161b" alt="Interface Terminal TUI">
+  <img src="https://img.shields.io/badge/Databases-DuckDB%20%C2%B7%20SQLite%20%C2%B7%20PostgreSQL%20%C2%B7%20MySQL-af7928?style=flat-square&labelColor=14161b" alt="Databases DuckDB · SQLite · PostgreSQL · MySQL">
+  <img src="https://img.shields.io/badge/built%20with-Python%20%C2%B7%20Textual%20%C2%B7%20asyncio-6850d8?style=flat-square&labelColor=14161b" alt="Built with Python · Textual · asyncio">
+</p>
+
 # Registro
 
 **A terminal-first database workspace for modern engineers**
