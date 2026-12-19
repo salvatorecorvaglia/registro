@@ -7,10 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-18
+
 ### Changed
 
 - Raise the cryptography extra cap to `<52`, update Ruff to `0.17.7`, and refresh the Python lockfile, including cryptography `51.0.1`, idna `3.22`, platformdirs `4.15.1`, and RapidFuzz `3.14.7`.
 - Require successful CI for the tagged commit before building release artifacts, skip test jobs during release builds, and add weekly Dependabot checks for Docker Compose files.
+- Add a `.dockerignore` that excludes secrets, local state, tests, development
+  files, caches, and agent tooling from Docker build contexts, and expand
+  `.gitignore` for local runtime and deployment state and agent tooling
+  directories.
 
 ## [1.3.2] - 2026-12-01
 
