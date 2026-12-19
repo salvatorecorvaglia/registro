@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro — A database workspace for your terminal</title>
+<meta name="description" content="Explore schemas, run SQL and export results in your terminal with Registro for DuckDB, SQLite, PostgreSQL and MySQL.">
+<link rel="icon" href="registro.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong><img src="registro.svg" width="44" height="44" alt="">Registro</strong>
+  <nav>
+    <a href="https://github.com/salvatorecorvaglia/registro#readme">Docs</a>
+    <a href="https://pypi.org/project/registro-db/">PyPI</a>
+    <a href="https://github.com/salvatorecorvaglia/registro">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+<section>
+  <div>
+    <small>Open source · Python 3.13+</small>
+    <h1>Registro</h1>
+    <h2>Your database workspace in the terminal.</h2>
+    <p>Browse schemas, write SQL and inspect results without leaving the keyboard. Run queries in the background or pipe results into shell scripts.</p>
+    <a class="start" href="#install">Install Registro ↓</a>
+  </div>
+  <figure>
+    <figcaption>▤ &nbsp; library.db <span>Sample query</span></figcaption>
+    <pre><b>SELECT</b> id, title, pages
+<b>FROM</b> books
+<b>ORDER BY</b> pages <b>DESC LIMIT</b> <i>3</i>;</pre>
+    <div role="group" aria-label="Preview output format">
+      <button aria-pressed="true">Table</button>
+      <button aria-pressed="false">CSV</button>
+      <button aria-pressed="false">JSON</button>
+    </div>
+    <table>
+      <thead><tr><th>id</th><th>title</th><th>pages</th></tr></thead>
+      <tbody>
+        <tr><td>12</td><td>Night Train</td><td>384</td></tr>
+        <tr><td>7</td><td>Open Water</td><td>256</td></tr>
+        <tr><td>24</td><td>Northbound</td><td>192</td></tr>
+      </tbody>
+    </table>
+    <pre hidden id="output"></pre>
+  </figure>
+</section>
+<section id="install">
+  <div>
+    <small>Quick start</small>
+    <h2>Choose your drivers</h2>
+    <p>Install Registro with uv or pipx, then run <code>registro tui</code> to open the connection dialog.</p>
+  </div>
+  <div>
+    <div class="choices">
+      <label>Installer <select id="tool"><option value="uv tool">uv</option><option>pipx</option></select></label>
+      <label>Database <select id="driver">
+        <option value="all">All drivers</option>
+        <option value="duckdb">DuckDB</option>
+        <option value="sqlite">SQLite</option>
+        <option value="postgres">PostgreSQL</option>
+        <option value="mysql">MySQL</option>
+      </select></label>
+    </div>
+    <div class="cmd"><code>uv tool install "registro-db[all]"</code><button aria-live="polite">Copy</button></div>
+  </div>
+</section>
+</main>
+<footer>Registro · MIT License <a href="https://github.com/salvatorecorvaglia/registro/releases">Releases ↗</a></footer>
+<script>
+const table = document.querySelector('table')
+const output = document.querySelector('#output')
+const rows = Array.from(table.rows, row => Array.from(row.cells, cell => cell.textContent))
+const buttons = document.querySelectorAll('figure button')
+buttons.forEach((button,index) => {
+  button.onclick = () => {
+    buttons.forEach((el,i) => el.setAttribute('aria-pressed',i === index))
+    table.hidden = index !== 0
+    output.hidden = index === 0
+    output.textContent = index === 1 ? rows.map(row => row.join(',')).join('\n') :
+      '[\n' + rows.slice(1).map(([id,title,pages]) =>
+        '  ' + JSON.stringify({id:Number(id),title,pages:Number(pages)})).join(',\n') + '\n]'
+  }
+})
+const command = document.querySelector('.cmd code')
+const copy = document.querySelector('.cmd button')
+const tool = document.querySelector('#tool')
+const driver = document.querySelector('#driver')
+tool.onchange = driver.onchange = () => {
+  command.textContent = tool.value + ' install "registro-db[' + driver.value + ']"'
+  copy.textContent = 'Copy'
+}
+let timer
+copy.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(command.textContent)
+    copy.textContent = 'Copied'
+  } catch {
+    getSelection().selectAllChildren(command)
+    copy.textContent = 'Selected'
+  }
+  clearTimeout(timer)
+  timer = setTimeout(() => copy.textContent = 'Copy',1800)
+}
+</script>
+</body>
+</html>
