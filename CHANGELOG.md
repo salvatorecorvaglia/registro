@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add a GitHub Pages site with a guide to choosing database drivers and examples
+  of query output.
+
 ## [1.4.0] - 2026-12-18
 
 ### Changed
