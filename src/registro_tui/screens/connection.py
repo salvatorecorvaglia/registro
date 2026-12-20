@@ -20,8 +20,8 @@ if TYPE_CHECKING:
 _PRESETS: list[tuple[str, str]] = [
     ("DuckDB (in-memory)", "duckdb:///:memory:"),
     ("SQLite (in-memory)", "sqlite:///:memory:"),
-    ("PostgreSQL (local)", "postgres://registro:registro@localhost:5432/registro"),
-    ("MySQL (local)", "mysql://registro:registro@localhost:3306/registro"),
+    ("PostgreSQL (local)", "postgres://registro@localhost:5432/registro"),
+    ("MySQL (local)", "mysql://registro@localhost:3306/registro"),
 ]
 
 

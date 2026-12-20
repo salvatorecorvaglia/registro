@@ -12,6 +12,10 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$HERE"
 
+export POSTGRES_PASSWORD="${POSTGRES_PASSWORD:-$(openssl rand -hex 24)}"
+export MYSQL_PASSWORD="${MYSQL_PASSWORD:-$(openssl rand -hex 24)}"
+export MYSQL_ROOT_PASSWORD="${MYSQL_ROOT_PASSWORD:-$(openssl rand -hex 24)}"
+
 COMPOSE_FILE="docker/docker-compose.yml"
 KEEP_UP="${REGISTRO_KEEP_CONTAINERS:-0}"
 
@@ -33,9 +37,9 @@ for _ in $(seq 1 60); do
   sleep 2
 done
 
-export REGISTRO_PG_DSN="${REGISTRO_PG_DSN:-postgres://registro:registro@localhost:5432/registro}"
-export REGISTRO_MYSQL_DSN="${REGISTRO_MYSQL_DSN:-mysql://registro:registro@127.0.0.1:3306/registro}"
+export REGISTRO_PG_DSN="${REGISTRO_PG_DSN:-postgres://registro:${POSTGRES_PASSWORD}@localhost:5432/registro}"
+export REGISTRO_MYSQL_DSN="${REGISTRO_MYSQL_DSN:-mysql://registro:${MYSQL_PASSWORD}@127.0.0.1:3306/registro}"
 export REGISTRO_TEST_MARKERS="integration or not integration"
 
 echo "==> pytest (integration enabled)"
-exec "$HERE/tests/scripts/test.sh" "$@"
+"$HERE/tests/scripts/test.sh" "$@"
