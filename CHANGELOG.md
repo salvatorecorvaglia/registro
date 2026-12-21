@@ -12,6 +12,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add a GitHub Pages site with a guide to choosing database drivers and examples
   of query output.
 
+### Changed
+
+- Deploy the GitHub Pages site from `site/` with GitHub Actions.
+
+### Security
+
+- Require `POSTGRES_PASSWORD`, `MYSQL_ROOT_PASSWORD`, and `MYSQL_PASSWORD`
+  in Docker Compose. Remove embedded passwords from local connection presets.
+
 ## [1.4.0] - 2026-12-18
 
 ### Changed
