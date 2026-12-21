@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run the full suite *including* the server-backed conformance tests.
 #
-# Brings up the Postgres and MySQL services from docker/docker-compose.yml,
+# Brings up the Postgres and MySQL services from docker/compose.yaml,
 # waits for them to report healthy, exports the DSNs the fixtures look for, and
 # runs pytest with the integration marker enabled.
 #
@@ -16,7 +16,7 @@ export POSTGRES_PASSWORD="${POSTGRES_PASSWORD:-$(openssl rand -hex 24)}"
 export MYSQL_PASSWORD="${MYSQL_PASSWORD:-$(openssl rand -hex 24)}"
 export MYSQL_ROOT_PASSWORD="${MYSQL_ROOT_PASSWORD:-$(openssl rand -hex 24)}"
 
-COMPOSE_FILE="docker/docker-compose.yml"
+COMPOSE_FILE="docker/compose.yaml"
 KEEP_UP="${REGISTRO_KEEP_CONTAINERS:-0}"
 
 cleanup() {

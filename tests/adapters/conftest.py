@@ -3,7 +3,7 @@
 Postgres and MySQL need a real server. Two ways to get one, in order:
 
 1. ``REGISTRO_PG_DSN`` / ``REGISTRO_MYSQL_DSN`` — point at your own server
-   (``tests/scripts/test-integration.sh`` brings up ``docker/docker-compose.yml``
+   (``tests/scripts/test-integration.sh`` brings up ``docker/compose.yaml``
    and exports these).
 2. testcontainers — started automatically when a Docker daemon is reachable.
 
