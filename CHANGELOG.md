@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Deploy the GitHub Pages site from `site/` with GitHub Actions.
+- Rename the Docker Compose file to `docker/compose.yaml` and update the
+  integration test script and documentation to use it.
 
 ### Security
 
