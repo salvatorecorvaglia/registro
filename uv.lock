@@ -1122,14 +1122,9 @@ dependencies = [
 
 [package.optional-dependencies]
 all = [
-    { name = "aiosqlite" },
     { name = "asyncmy2" },
     { name = "asyncpg" },
     { name = "cryptography" },
-    { name = "duckdb" },
-]
-duckdb = [
-    { name = "duckdb" },
 ]
 mysql = [
     { name = "asyncmy2" },
@@ -1137,9 +1132,6 @@ mysql = [
 ]
 postgres = [
     { name = "asyncpg" },
-]
-sqlite = [
-    { name = "aiosqlite" },
 ]
 
 [package.dev-dependencies]
@@ -1155,8 +1147,6 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aiosqlite", specifier = ">=0.20" },
-    { name = "aiosqlite", marker = "extra == 'all'", specifier = ">=0.20" },
-    { name = "aiosqlite", marker = "extra == 'sqlite'", specifier = ">=0.20" },
     { name = "asyncmy2", marker = "extra == 'all'", specifier = ">=0.2.20" },
     { name = "asyncmy2", marker = "extra == 'mysql'", specifier = ">=0.2.20" },
     { name = "asyncpg", marker = "extra == 'all'", specifier = ">=0.29" },
@@ -1164,8 +1154,6 @@ requires-dist = [
     { name = "cryptography", marker = "extra == 'all'", specifier = ">=50.0.2,<52" },
     { name = "cryptography", marker = "extra == 'mysql'", specifier = ">=50.0.2,<52" },
     { name = "duckdb", specifier = "==2.0.1" },
-    { name = "duckdb", marker = "extra == 'all'", specifier = ">=2.0.1" },
-    { name = "duckdb", marker = "extra == 'duckdb'", specifier = ">=2.0.1" },
     { name = "packaging", specifier = ">=24.0" },
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "rapidfuzz", specifier = ">=4.0.1" },

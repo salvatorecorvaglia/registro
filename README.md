@@ -37,12 +37,12 @@
 
 ## 🗄️ Supported Databases
 
-Registro is database-agnostic and loads drivers dynamically via optional extras.
+Registro includes DuckDB and SQLite by default. The `[duckdb]` and `[sqlite]` extras remain available for compatibility.
 
 | Database | Extra | Adapter Protocol | Details |
 | :--- | :--- | :--- | :--- |
-| **DuckDB** | `[duckdb]` | `duckdb` | Direct in-process analytics engine |
-| **SQLite** | `[sqlite]` | `aiosqlite` | Async local database access |
+| **DuckDB** | Included | `duckdb` | Direct in-process analytics engine |
+| **SQLite** | Included | `aiosqlite` | Async local database access |
 | **PostgreSQL** | `[postgres]` | `asyncpg` | Native async driver for Postgres |
 | **MySQL** | `[mysql]` | `asyncmy2` | Native async driver for MySQL |
 | **All Drivers** | `[all]` | — | Installs all supported drivers |
@@ -59,15 +59,15 @@ Registro requires **Python 3.13 or newer**. It is recommended to install using `
 # Install with all database drivers
 uv tool install "registro-db[all]"
 
-# Install with PostgreSQL and SQLite support only
-uv tool install "registro-db[postgres,sqlite]"
+# Install with PostgreSQL support
+uv tool install "registro-db[postgres]"
 ```
 
 ### Using `pipx`
 
 ```bash
-# Install with DuckDB support
-pipx install "registro-db[duckdb]"
+# Install with DuckDB and SQLite support
+pipx install registro-db
 ```
 
 ---
