@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Keep the `duckdb` and `sqlite` extras for compatibility without repeating
+  driver requirements already included in the base package.
+- Raise the minimum versions of RapidFuzz to `4.0.1` and Typer to `0.35.0`.
+- Exclude local credentials and Kubernetes configuration from the Docker build
+  context.
+
 ## [1.4.1] - 2026-12-22
 
 ### Added
