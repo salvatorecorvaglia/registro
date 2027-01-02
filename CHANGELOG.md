@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Raise the minimum versions of RapidFuzz to `4.0.1` and Typer to `0.35.0`.
 - Exclude local credentials and Kubernetes configuration from the Docker build
   context.
+- Configure Dependabot cooldowns, grouped minor and patch updates, scoped commit
+  messages, and keep test database major upgrades in individual pull requests.
+- Fail release publication when `CHANGELOG.md` has no section for the release
+  tag.
 
 ## [1.4.1] - 2026-12-22
 
